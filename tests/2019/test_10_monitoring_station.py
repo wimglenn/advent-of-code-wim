@@ -70,7 +70,7 @@ maps = """\
 pos = [(3, 4), (5, 8), (1, 2), (6, 3), (11, 13)]
 
 
-@pytest.mark.parametrize("i, expected_pos", enumerate(pos))
+@pytest.mark.parametrize("i, expected_pos", list(enumerate(pos)))
 def test_best_monitoring_station_position(i, expected_pos):
     data = maps[i]
     pos, n = q10.best_monitoring_station(data)

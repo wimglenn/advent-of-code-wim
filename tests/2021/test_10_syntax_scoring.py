@@ -46,7 +46,7 @@ def test_syntax_error_messages(example):
     assert str(cm.value) == example
 
 
-@pytest.mark.parametrize("example,score", zip("""\
+@pytest.mark.parametrize("example,score", list(zip("""\
 [({(<(())[]>[[{[]{<()<>> - Complete by adding }}]])})].
 [(()[<>])]({[<{<<[]>>( - Complete by adding )}>]}).
 (((({<>}<{<{<>}{[]{[]{} - Complete by adding }}>}>)))).
@@ -56,7 +56,7 @@ def test_syntax_error_messages(example):
 )}>]}) - 5566 total points.
 }}>}>)))) - 1480781 total points.
 ]]}}]}]}> - 995444 total points.
-])}> - 294 total points.""".splitlines()))
+])}> - 294 total points.""".splitlines())))
 def test_completions(example, score):
     line, completion = example.split(" - ")
     expected_completion, total_points = score.split(" - ")
