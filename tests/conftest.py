@@ -13,8 +13,6 @@ class MockAocd(type(sys)):
     def __getattr__(self, name):
         if name == "extra":
             return json.loads(os.environ.get("AOCD_EXTRA", "{}"))
-        if name == "data":
-            return ""
         raise AttributeError(name)
 
     def submit(self, *args, **kwargs):
@@ -26,7 +24,9 @@ class MockAocd(type(sys)):
         warnings.warn(msg)
 
 
-sys.modules["aocd"] = MockAocd("aocd")
+mod = MockAocd("aocd")
+mod.data = ""
+sys.modules["aocd"] = mod
 
 
 def pytest_addoption(parser):
