@@ -140,6 +140,8 @@ def start():
             from aocd import data
             from aoc_wim.autoparse import parsed
             from collections import Counter, defaultdict, deque
+            import itertools as it
+
             d = parsed(data)
             if d != data:
                 print(d)
