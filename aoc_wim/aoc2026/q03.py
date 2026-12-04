@@ -13,12 +13,12 @@ set_zs = set(zs)
 a = b = 0
 for i, z0 in enumerate(zs):
     for z1 in zs[i+1:]:
-        dz1 = z1 - z0
-        z2 = z1 + dz1 * 1j
-        z3 = z2 - dz1
-        sq = frozenset([z0, z1, z2, z3])
-        if sq <= set_zs:
-            if sq not in seen:
+        if z1.real >= z0.real:
+            dz1 = z1 - z0
+            z2 = z1 + dz1 * 1j
+            z3 = z2 - dz1
+            sq = frozenset([z0, z1, z2, z3])
+            if sq not in seen and sq <= set_zs:
                 seen.add(sq)
                 a += dz1.imag == 0
                 b += 1
