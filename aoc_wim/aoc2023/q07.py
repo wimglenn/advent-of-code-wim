@@ -21,5 +21,5 @@ def key_b(h):
 
 
 d = [h.split() for h in data.splitlines()]
-print("answer_a", sum(i * int(b) for i, (h, b) in enumerate(sorted(d, key=key_a), 1)))
-print("answer_b", sum(i * int(b) for i, (h, b) in enumerate(sorted(d, key=key_b), 1)))
+print("answer_a:", sum(i * int(b) for i, (h, b) in enumerate(sorted(d, key=key_a), 1)))
+print("answer_b:", sum(i * int(b) for i, (h, b) in enumerate(sorted(d, key=key_b), 1)))
