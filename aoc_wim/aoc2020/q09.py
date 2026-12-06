@@ -3,13 +3,12 @@
 https://adventofcode.com/2020/day/9
 """
 from aocd import data
+from aocd import extra
 
 from aoc_wim.aoc2020 import find_pair
 
 numbers = [int(x) for x in data.splitlines()]
-n = 25
-if len(numbers) < n:
-    n = 5  # hackish - lower "preamble" for the example test to work
+n = extra.get("preamble", 25)
 
 pre = set(numbers[:n])
 for i in range(n, len(numbers)):

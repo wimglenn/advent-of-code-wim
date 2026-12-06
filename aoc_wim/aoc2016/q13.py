@@ -5,6 +5,7 @@ https://adventofcode.com/2016/day/13
 from functools import partial
 
 from aocd import data
+from aocd import extra
 
 from aoc_wim.zgrid import ZGrid
 
@@ -26,7 +27,9 @@ def make_grid(data):
 
 
 z0 = 1 + 1j
-target = 7 + 4j if data == "10" else 31 + 39j
+x = extra.get("x", 31)
+y = extra.get("y", 39)
+target = complex(x, y)
 
 
 if __name__ == "__main__":
