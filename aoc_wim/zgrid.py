@@ -395,7 +395,7 @@ def dump_grid(g, clear=False, pretty=True, transform=None, title="", flip=None, 
             1: "⬛",
         }
     if pretty:
-        transform.update({x: x + " " for x in string.ascii_letters if x not in transform})
+        transform = transform | {x: x + " " for x in string.ascii_letters if x not in transform}
         if empty_glyph is None:
             empty_glyph = "  "
     if empty_glyph is None:
@@ -406,14 +406,15 @@ def dump_grid(g, clear=False, pretty=True, transform=None, title="", flip=None, 
     cols = range(min(xs), max(xs) + 1)
     rows = range(min(ys), max(ys) + 1)
     W = len(cols)
+    indent = "" if hide_ax else " "*5
     if pretty:
-        W *= 2
+        W *= 1
     if clear:
         print("\033c")
     if pretty:
-        print(" "*5 + "┌" + title.center(W, "─") + "┐")
+        print(indent + "┌" + title.center(W, "─") + "┐")
     elif title:
-        print(" "*5 + title.center(W))
+        print(indent + title.center(W))
     if "x" in (flip or ""):
         cols = cols[::-1]
     if "y" in (flip or ""):
@@ -435,7 +436,7 @@ def dump_grid(g, clear=False, pretty=True, transform=None, title="", flip=None, 
             line.append("│")
         print("".join(line))
     if pretty:
-        print(" "*5 + "└" + "─"*W + "┘")
+        print(indent + "└" + "─"*W + "┘")
     if not hide_ax:
         footer_left = f"{cols[0]}".ljust(W)
         footer_center = f"{cols[len(cols)//2]}".center(W+1)
