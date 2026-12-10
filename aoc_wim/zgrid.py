@@ -288,12 +288,12 @@ class ZGrid:
                     g.add_edge(pos, down)
         return g
 
-    def path(self, z, z0=0):
-        g = self.graph()
+    def path(self, z, z0=0, extra=()):
+        g = self.graph(extra=extra)
         return nx.shortest_path(g, z0, z)
 
-    def path_length(self, z, z0=0):
-        g = self.graph()
+    def path_length(self, z, z0=0, extra=()):
+        g = self.graph(extra=extra)
         return nx.shortest_path_length(g, z0, z)
 
     def draw_path(self, z, z0=0, glyph="x", clear=False, pretty=True):

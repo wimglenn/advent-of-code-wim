@@ -48,11 +48,13 @@ class AStar:
     def target_reached(self, current_state, target):
         return current_state == target
 
-    def run(self):
+    def run(self, dbg=False):
         i = count()  # tie-breaker
         heap = [(0, next(i), self.state0)]
         while heap:
             _score, _id, current_state = heapq.heappop(heap)
+            if dbg and _id % 10_000 == 0:
+                print(f"{len(heap)=} {_id=} {len(self.closed)=}")
             if self.target_reached(current_state, self.target):
                 path_to_target = self.reconstruct_path(current_state)
                 self.path_length = len(path_to_target) - 1
