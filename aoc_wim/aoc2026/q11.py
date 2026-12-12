@@ -29,8 +29,9 @@ def merge_overlap(ranges):
     while ranges:
         x1, y1 = ranges.pop()
         while ranges and ranges[-1][-1] + 1 >= x1:
-            x0, _y0 = ranges.pop()
+            x0, y0 = ranges.pop()
             x1 = min(x0, x1)
+            y1 = max(y0, y1)
         result.append((x1, y1))
     return result
 
