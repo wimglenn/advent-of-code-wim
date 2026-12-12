@@ -43,6 +43,7 @@ while lines:
         _, inequality, y = cond.split()
         op = lt if inequality == "<" else gt
         y = int(y)
+        y_ = y + (1 if op is gt else -1)
         acc_new = []
         for x0, x1 in acc:
             if not op(x0, y) and not op(x1, y):
@@ -58,11 +59,9 @@ while lines:
                 if op(x0, y) and op(x1, y):
                     acc_new.append((x0, x1))
                 elif op(x0, y):
-                    y += 1 if op is gt else -1
-                    acc_new.append((x0, y))
+                    acc_new.append((x0, y_))
                 elif op(x1, y):
-                    y += 1 if op is gt else -1
-                    acc_new.append((y, x1))
+                    acc_new.append((y_, x1))
             else:
                 d = int(action.split()[2])
                 x0 = d - x0
@@ -70,11 +69,9 @@ while lines:
                 if op(x0, y) and op(x1, y):
                     acc_new.append((x1, x0))
                 elif op(x0, y):
-                    y += 1 if op is gt else -1
-                    acc_new.append((x0, y))
+                    acc_new.append((x0, y_))
                 elif op(x1, y):
-                    y += 1 if op is gt else -1
-                    acc_new.append((y, x1))
+                    acc_new.append((y_, x1))
         acc = merge_overlap(acc_new)
     elif line.startswith("acc = acc +"):
         d = int(line.split()[-1])
