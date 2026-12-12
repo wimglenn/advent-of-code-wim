@@ -2,7 +2,7 @@
 --- Day 11: Sprawling Warehouse ---
 https://adventofcode.com/2026/day/11
 """
-from operator import lt, gt, le, ge
+from operator import lt, gt
 from aocd import data
 
 
