@@ -271,7 +271,7 @@ class ZGrid:
         return full
 
     def graph(self, on=".", extra=()):
-        """connected components"""
+        """nX graph of connected nodes"""
         node_glyphs = {on}.union(extra)
         g = nx.Graph()
         g.extra = {}
@@ -412,7 +412,7 @@ def dump_grid(g, clear=False, pretty=True, transform=None, title="", flip=None, 
     if clear:
         print("\033c")
     if pretty:
-        print(indent + "┌" + title.center(W, "─") + "┐")
+        print(indent + "┌" + title.center(W*2, "─") + "┐")
     elif title:
         print(indent + title.center(W))
     if "x" in (flip or ""):
@@ -436,7 +436,7 @@ def dump_grid(g, clear=False, pretty=True, transform=None, title="", flip=None, 
             line.append("│")
         print("".join(line))
     if pretty:
-        print(indent + "└" + "─"*W + "┘")
+        print(indent + "└" + "─"*W*2 + "┘")
     if not hide_ax:
         footer_left = f"{cols[0]}".ljust(W)
         footer_center = f"{cols[len(cols)//2]}".center(W+1)
