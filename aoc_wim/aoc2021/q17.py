@@ -5,10 +5,8 @@ https://adventofcode.com/2021/day/17
 from aocd import data
 from parse import parse
 
-from aoc_wim.zgrid import ZGrid
 
-
-def launch(dx, dy, draw=False):
+def launch(dx, dy):
     x = y = y_max = 0
     xys = []
     while y >= y0 and x <= x1:
@@ -19,9 +17,9 @@ def launch(dx, dy, draw=False):
         dy -= 1  # gravity
         y_max = max(y_max, y)
         if (x, y) in target_area:
-            if draw:
-                grid = ZGrid({0: "S"} | {complex(*z): "T" for z in target_area})
-                grid.draw(flip="y", overlay={complex(*xy): "#" for xy in xys})
+            # from aoc_wim.zgrid import ZGrid
+            # grid = ZGrid({0: "S"} | {complex(*z): "T" for z in target_area})
+            # grid.draw(flip="y", overlay={complex(*xy): "#" for xy in xys})
             return y_max
 
 

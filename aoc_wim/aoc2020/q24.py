@@ -30,8 +30,8 @@ for day in range(1, 101):
         elif n_black == 2:
             tiles_to_update[z] = 1
     grid.d.update(tiles_to_update)
-    if day <= 10 or day % 10 == 0:
-        print(f"Day {day}:", grid.count(1))
-    if day == 10:
-        print()
+    # if day <= 10 or day % 10 == 0:
+    #     print(f"Day {day}:", grid.count(1))
+    # if day == 10:
+    #     print()
 print("answer_b:", grid.count(1))

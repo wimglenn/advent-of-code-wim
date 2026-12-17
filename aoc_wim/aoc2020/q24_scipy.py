@@ -12,7 +12,7 @@ from aoc_wim import zgrid
 
 
 pat = r"(se|sw|ne|nw|e|w)"
-grid = zgrid.ZGrid(on=1, off=0)
+grid = zgrid.ZGrid()
 for i, line in enumerate(data.splitlines()):
     steps = re.findall(pat, line)
     z = sum([zgrid.hexH[s] for s in steps])
@@ -28,8 +28,8 @@ for day in range(1, 101):
     C = convolve2d(A, kernel, mode="same")
     A = ((A == 1) & ((C == 1) | (C == 2))) | ((A == 0) & (C == 2))
     A = A.astype(int)
-    if day <= 10 or day % 10 == 0:
-        print(f"Day {day}:", A.sum())
-    if day == 10:
-        print()
+    # if day <= 10 or day % 10 == 0:
+    #     print(f"Day {day}:", A.sum())
+    # if day == 10:
+    #     print()
 print("answer_b:", A.sum())

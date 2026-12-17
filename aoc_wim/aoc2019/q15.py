@@ -62,7 +62,7 @@ class Q15AStar(AStar):
 search = Q15AStar(data)
 path = search.run()
 print("answer_a:", search.path_length)
-search.draw()
+# search.draw()
 
 s0 = search.freezer[search.target]
 search.state0 = search.target
@@ -75,4 +75,4 @@ search.came_from.clear()
 search.closed.clear()
 search.run()
 print("answer_b:", max(search.gscore.values()))
-search.draw()
+# search.draw()

@@ -193,7 +193,8 @@ class Game:
 
             # echo on
             self.comp.output.clear()
-            print(output, end="", flush=True)
+            # print(output, end="", flush=True)
+            log.info(output)
 
             # pick up any crap we find lying around
             if self.mode == "explore":

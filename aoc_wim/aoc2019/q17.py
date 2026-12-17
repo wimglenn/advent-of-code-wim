@@ -13,7 +13,7 @@ def parsed(data):
     comp.run()
     txt = "".join([chr(x) for x in reversed(comp.output)])
     grid = ZGrid(txt)
-    grid.draw()
+    # grid.draw()
     return grid
 
 

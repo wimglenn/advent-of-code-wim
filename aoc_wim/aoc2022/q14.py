@@ -2,8 +2,6 @@
 --- Day 14: Regolith Reservoir ---
 https://adventofcode.com/2022/day/14
 """
-import os
-
 from aocd import data
 
 from aoc_wim.search import BFS
@@ -31,7 +29,7 @@ def s1(s0):
     return path
 
 
-def flow(render=os.environ.get("AOC_DEBUG")):
+def flow():
     path = []
     while True:
         path = s1(path[-1] if path else z_source)
@@ -39,8 +37,7 @@ def flow(render=os.environ.get("AOC_DEBUG")):
         if s.imag > ymax or s in grid:  # flowing into void, or flow is blocked
             return
         grid[s] = "o"
-        if render:
-            grid.draw(overlay={z_source: "+", s: "O"}, clear=True, title=__doc__)
+        # grid.draw(overlay={z_source: "+", s: "O"}, clear=True, title=__doc__)
 
 
 z_source = 500
