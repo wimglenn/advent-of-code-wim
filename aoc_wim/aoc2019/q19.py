@@ -50,7 +50,7 @@ def locate_square(beam, width, gradient_estimate=1., hi=None):
 
 
 if __name__ == "__main__":
-    print("populating 50x50 zgrid...")
+    # print("populating 50x50 zgrid...")
     grid = ZGrid()
     x0 = 0
     for y in range(50):

@@ -56,7 +56,7 @@ assert cell.n_out == 0, "initial cell must cover all bots"
 pq = [cell]
 while pq:
     cell = heappop(pq)
-    print(f"qlen={len(pq)} s={cell.s} {len(xs) - cell.n_out} nanobots")
+    # print(f"qlen={len(pq)} s={cell.s} {len(xs) - cell.n_out} nanobots")
     if not cell.s:
         break
     for subcell in cell.split():

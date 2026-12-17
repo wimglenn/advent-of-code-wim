@@ -45,5 +45,5 @@ for part, prog in zip("ab", [prog_a, prog_b]):
     comp = IntComputer(data, inputs=[ord(x) for x in reversed(prog)])
     comp.run()
     val = comp.output.popleft()
-    print(*[chr(x) for x in reversed(comp.output)], sep="")
+    # print(*[chr(x) for x in reversed(comp.output)], sep="")
     print(f"answer_{part}:", val)

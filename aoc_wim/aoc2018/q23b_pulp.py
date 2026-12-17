@@ -8,28 +8,37 @@ import pulp
 from aocd import data
 from parse import parse
 
-
-pvar = pulp.LpVariable
 template = "pos=<{:d},{:d},{:d}>, r={:d}"
 bots = [parse(template, s).fixed for s in data.splitlines()]
-prob = pulp.LpProblem("problem", pulp.LpMaximize)
-cs = [pvar(f"c{i}", lowBound=0, upBound=1, cat="Integer") for i in range(len(bots))]
-x = pvar("x")
-y = pvar("y")
-z = pvar("z")
-n = pvar("n")
 
-prob += n
+# the optimum must lie inside some bot's range, so this box contains it
+lo = [min(b[k] - b[3] for b in bots) for k in range(3)]
+hi = [max(b[k] + b[3] for b in bots) for k in range(3)]
+
+prob = pulp.LpProblem("problem", pulp.LpMinimize)
+cs = [prob.add_variable(f"c{i}", lowBound=0, upBound=1, cat="Integer") for i in range(len(bots))]
+x, y, z = (
+    prob.add_variable(name, lowBound=lo[k], upBound=hi[k], cat="Integer")
+    for k, name in enumerate("xyz")
+)
+n = prob.add_variable("n")
+
+prob += -n
 prob += n == sum(cs)
-for i, (xi, yi, zi, r) in enumerate(bots):
-    ci = cs[i]
+for i, (*p, r) in enumerate(bots):
     for s in product([-1, 1], repeat=3):
-        d = s[0] * (x - xi) + s[1] * (y - yi) + s[2] * (z - zi)
-        prob += d <= r + (1 - ci) * 10 ** 10
+        d = sum(sk * (v - pk) for sk, v, pk in zip(s, (x, y, z), p))
+        # largest value d can take inside the box -> tightest valid big-M
+        dmax = sum(max(sk * (lo[k] - p[k]), sk * (hi[k] - p[k])) for k, sk in enumerate(s))
+        M = max(dmax - r, 0)
+        prob += d <= r + (1 - cs[i]) * M
 
-status = prob.solve()
-assert pulp.LpStatus[status] == "Optimal"
-v = [int(pulp.value(c)) for c in (x, y, z)]
+stats = prob.solve()
+assert stats.status == pulp.constants.LpSolveStatus.Optimal, stats.status_str
+
+v = [round(pulp.value(c)) for c in (x, y, z)]
+n_ok = sum(sum(abs(a - b) for a, b in zip(v, p)) <= r for *p, r in bots)
+assert n_ok == round(pulp.value(n)), (n_ok, pulp.value(n))  # catches big-M cheating
 print("best location:", v)
-print("bots in range:", int(pulp.value(n)))
-print("distance from origin:", sum([abs(c) for c in v]))
+print("bots in range:", n_ok)
+print("distance from origin:", sum(abs(c) for c in v))
