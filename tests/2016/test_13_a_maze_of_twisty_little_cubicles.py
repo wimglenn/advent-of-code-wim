@@ -1,7 +1,7 @@
 from aoc_wim.aoc2016 import q13
 
 
-def test_render(capsys):
+def test_draw(capsys):
     z0 = 1 + 1j
     target = 7 + 4j
 

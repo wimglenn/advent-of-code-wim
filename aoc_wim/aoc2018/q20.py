@@ -9,33 +9,6 @@ from aoc_wim.zgrid import manhattan_distance
 from aoc_wim.zgrid import ZGrid
 
 
-def render(g):
-    if isinstance(g, str):
-        g = graph(g)
-    xs = [int(z.real) for z in g.nodes]
-    ys = [int(z.imag) for z in g.nodes]
-    x0, x1 = min(xs) - 1, max(xs) + 2
-    y0, y1 = min(ys) - 1, max(ys) + 2
-    for y in range(y0, y1):
-        line = ""
-        for x in range(x0, x1):
-            z = complex(x, y)
-            if z == 0:
-                line += "X"
-            elif z in g.nodes:
-                line += "."
-            elif (z - 1, z + 1) in g.edges:
-                line += "|"
-            elif (z - 1j, z + 1j) in g.edges:
-                line += "-"
-            elif any(zn in g.nodes for zn in ZGrid.near(z, n=8)):
-                line += "#"
-            else:
-                line += " "
-        print(line)
-    print()
-
-
 def graph(data, z0=0):
     g = nx.Graph()
     g.add_node(z0)
@@ -61,7 +34,6 @@ def graph(data, z0=0):
 
 
 g = graph(data)
-
 distances = {}
 for z in sorted(g.nodes, key=manhattan_distance, reverse=True):
     if z in distances:

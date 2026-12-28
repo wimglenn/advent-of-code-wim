@@ -75,12 +75,6 @@ class Q23AStar(AStar):
         return 0
 
 
-def render(state):
-    g = ZGrid(data, transform=dict.fromkeys("ABCD", "."))
-    overlay = {z: g for g, zs in zip("ABCD", state) for z in zs}
-    g.draw(overlay=overlay)
-
-
 def total_energy(data):
     astar = Q23AStar(data)
     astar.run()
