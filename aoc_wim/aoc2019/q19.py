@@ -26,9 +26,8 @@ def left_edge_of_beam(y, gradient, beam=beam):
         while beam(z - 1):
             z -= 1
     else:
-        while not beam(z + 1):
+        while not beam(z):
             z += 1
-        z += 1
     assert beam(z) and not beam(z - 1)
     return z
 
