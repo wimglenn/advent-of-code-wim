@@ -37,10 +37,6 @@ def gen_aba(s):
             yield a + b + a
 
 
-def has_aba(s):
-    return bool(next(gen_aba(s), False))
-
-
 def support_tls(s):
     ins, outs = splitter(s)
     return has_abba(".".join(outs)) and not has_abba(".".join(ins))

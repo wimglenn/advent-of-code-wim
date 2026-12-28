@@ -81,4 +81,4 @@ while stack:
         if comp.output == prog:
             quines.append(A)
 
-print("answer b:", min(quines, default=None))
+print("answer_b:", min(quines, default=None))

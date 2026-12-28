@@ -13,12 +13,11 @@ def req1(s):
     like abc, bcd, cde, and so on, up to xyz. They cannot skip letters; abd 
     doesn't count.
     """
-    for a, b, c in zip(s, s[1:], s[2:]):
-        ord_a = ord(a)
-        if (0, ord(b) % ord_a, ord(c) % ord_a) == (0, 1, 2):
+    ords = [ord(c) for c in s]
+    for i in range(2, len(ords)):
+        if ords[i] == ords[i-1] + 1 == ords[i-2] + 2:
             return True
-    else:
-        return False
+    return False
 
 
 def req2(s):
@@ -26,7 +25,8 @@ def req2(s):
     Passwords may not contain the letters i, o, or l, as these letters can be 
     mistaken for other characters and are therefore confusing.
     """
-    return "i" not in s and "o" not in s and "l" not in s
+    d = dict.fromkeys(s)
+    return "i" not in d and "l" not in d and "o" not in d
 
 
 def req3(s):

@@ -36,5 +36,5 @@ opt.check()
 model = opt.model()
 v = [model[c].as_long() for c in (x, y, z)]
 print("best location:", v)
-print("bots in range:", sum(1 for bot in bots if dist(bot[:3], v) < bot[3]))
+print("bots in range:", sum(1 for bot in bots if dist(bot[:3], v) <= bot[3]))
 print("distance from origin:", dist((0, 0, 0), v))

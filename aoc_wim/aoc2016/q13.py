@@ -38,4 +38,4 @@ if __name__ == "__main__":
     print("answer_a:", depths[target])
     depths = grid.bfs(z0=z0, max_depth=50)
     print("answer_b:", len(depths))
-    grid.draw_path(z=target, z0=z0)
+    # grid.draw_path(z=target, z0=z0)

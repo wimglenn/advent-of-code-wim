@@ -94,7 +94,7 @@ def wrap_b(z, dz):
         case 2, _,  1j: return z - w*(1-1j) + x_*(1-1j),  -1  # 2 -> 3
 
 
-def walk_path(z, dz, wrap, draw=False):
+def walk_path(z, dz, wrap):
     path_overlay = {z: glyph[dz]}
     for step in steps:
         if step == "R":
@@ -113,8 +113,7 @@ def walk_path(z, dz, wrap, draw=False):
                 dz = dz_
                 path_overlay[z] = glyph[dz]
         path_overlay[z] = glyph[dz]
-    if draw:
-        grid.draw(overlay=path_overlay, empty_glyph=" ")
+    # grid.draw(overlay=path_overlay, empty_glyph=" ")
     return z, dz
 
 
@@ -126,8 +125,8 @@ if w == 4:
     wrap_b = wrap_b_test
     draw = True
 
-z, dz = walk_path(z0, dz0, wrap=wrap_a, draw=draw)
+z, dz = walk_path(z0, dz0, wrap=wrap_a)
 print("answer_a:", passwd(z, dz))
 
-z, dz = walk_path(z0, dz0, wrap=wrap_b, draw=draw)
+z, dz = walk_path(z0, dz0, wrap=wrap_b)
 print("answer_b:", passwd(z, dz))
