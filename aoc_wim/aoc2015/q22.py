@@ -163,14 +163,6 @@ class GameState:
     def unfreeze(cls, tup):
         return cls(*tup)
 
-    def __eq__(self, other):
-        if not isinstance(other, GameState):
-            return NotImplemented
-        return self.freeze() == other.freeze()
-
-    def __hash__(self):
-        return hash(self.freeze())
-
 
 class Q22AStar(AStar):
     def __init__(self, part="a"):
