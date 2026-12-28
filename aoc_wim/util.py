@@ -138,21 +138,14 @@ def start():
         dedent(
             """\
             from aocd import data
-            from aoc_wim.autoparse import parsed
+
             from collections import Counter, defaultdict, deque
             import itertools as it
-
-            d = parsed(data)
-            if d != data:
-                print(d)
-                print(f"{parsed.n_bytes} bytes/{parsed.n_lines} lines, parsed by {parsed.parser}")
 
             # import numpy as np
             # import networkx as nx
             # from aoc_wim.zgrid import ZGrid; grid = ZGrid(data)
             # from aoc_wim import stuff
-
-            # import logging; logging.basicConfig(level=logging.DEBUG)
 
 
 
