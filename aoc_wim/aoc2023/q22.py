@@ -22,10 +22,6 @@ class Brick:
     def fromline(cls, line):
         return cls(*map(int, line.replace("~", ",").split(",")))
 
-    def __post_init__(self):
-        if self.x0 > self.x1 or self.y0 > self.y1 or self.z0 > self.z1:
-            raise ValueError(f"Invalid brick {self}")
-
     def cells(self, dz=0):
         xs = range(self.x0, self.x1 + 1)
         ys = range(self.y0, self.y1 + 1)
@@ -46,15 +42,6 @@ class Brick:
         self.z0 -= 1
         self.z1 -= 1
 
-
-tdata = """1,0,1~1,2,1
-0,0,2~2,0,2
-0,2,3~2,2,3
-0,0,4~0,2,4
-2,0,5~2,2,5
-0,1,6~2,1,6
-1,1,8~1,1,9"""
-# data = tdata
 
 bricks = [Brick.fromline(x) for x in data.splitlines()]
 bricks.sort(key=attrgetter("z0"))
